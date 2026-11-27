@@ -2,7 +2,7 @@
 // Firebaseの機能を読み込む
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getDatabase, ref, push, set, onValue} 
+    import { getDatabase, ref, push, set, onValue, remove} 
     from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
@@ -170,11 +170,11 @@ onValue(dbRef, function(snapshot){
     const data = snapshot.val();
 
     // データを配列に変換する
-    const records = Object.values(data || {});
+    const records = Object.entries(data || {});
 
     // 日時の新しい順に並び替える
     records.sort(function(a,b){
-        return new Date(b.createdAt) - new Date(a.createdAt);
+        return new Date(b[1].createdAt) - new Date(a[1].createdAt);
     });
 
     // 表示中の記録を一度消す
@@ -190,7 +190,8 @@ onValue(dbRef, function(snapshot){
         // 記録を新しい順に表示する
         for(let i = 0; i < records.length; i++){
 
-            const record = records[i];
+            const key = records[i][0];
+            const record = records[i][1];
 
             // 記録日時を読みやすい形にする
             const date = new Date(record.createdAt).toLocaleString("ja-JP");
@@ -207,8 +208,40 @@ onValue(dbRef, function(snapshot){
             card.append($("<p>").text("理由：" + (record.reason || "")));
             card.append($("<p>").text("価値観：" + (record.value || "")));
 
-            // 記録一覧にカードを追加
-            $("#records-list").append(card);
+
+    // ⭐削除ボタンを作成する
+    const deleteBtn = $("<button>")
+        .text("このマイピースを削除する")
+        .addClass("delete-btn");
+
+    // ⭐削除ボタンをクリックしたときの処理
+    deleteBtn.on("click", async function(){
+
+        // 削除するか確認する
+        const answer = confirm("このマイピースを削除しますか？");
+
+        // キャンセルした場合
+        if (!answer){
+            return;
+        }
+
+        try {
+            // Firebaseから対象の記録を削除する
+            await remove(ref(db, "mypocket001/" + key));
+
+        } catch(error){
+            console.error(error);
+            alert("削除に失敗しました。");
+        }
+
+    });
+
+    // 作成した削除ボタンをカードに追加
+    card.append(deleteBtn);
+
+    // 完成したカードを画面に追加
+    $("#records-list").append(card);
+
 
         }
     }
