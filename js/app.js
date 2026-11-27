@@ -4,19 +4,10 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getDatabase, ref, push, set, onValue, remove} 
     from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-// TODO: Add SDKs for Firebase products that you want to use
+    import { firebaseConfig } from "./firebase-config.js";
+    // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
 
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyDZ7TlzfAdTDNOWxd9lvru0OJutbFWVmEU",
-    authDomain: "mypocket001-6f43b.firebaseapp.com",
-    databaseURL:"https://mypocket001-6f43b-default-rtdb.firebaseio.com/",
-    projectId: "mypocket001-6f43b",
-    storageBucket: "mypocket001-6f43b.firebasestorage.app",
-    messagingSenderId: "982601310899",
-    appId: "1:982601310899:web:aae1c2ea1de26acb5bc6c6"
-  };
 
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
